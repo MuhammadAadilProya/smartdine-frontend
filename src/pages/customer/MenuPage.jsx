@@ -122,7 +122,9 @@ function Menu() {
           <div className="mx-auto mb-7 flex size-16 items-center justify-center rounded-3xl bg-leaf/15 text-leaf">
             <CheckCircle2 size={30} />
           </div>
-          <h1 className="font-display text-4xl font-bold">Order placed</h1>
+          <h1 className="font-display text-4xl font-bold">
+            Order placed
+          </h1>
           <p className="mx-auto mt-3 max-w-xs leading-relaxed text-ink-dim">
             The kitchen has it. We'll bring it out to table {placedAt}.
           </p>
@@ -139,11 +141,6 @@ function Menu() {
       <div className="relative z-10">
         {/* ── Hero ─────────────────────────────────────────────── */}
         <header className="mx-auto max-w-3xl px-6 pb-8 pt-14 sm:pt-20">
-          <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-line bg-raised/70 px-3.5 py-1.5 text-xs text-ink-dim backdrop-blur">
-            <span className="size-1.5 rounded-full bg-leaf" />
-            Kitchen is open
-          </p>
-
           <h1 className="font-display text-5xl font-extrabold sm:text-7xl">SmartDine</h1>
           <p className="mt-3 max-w-md text-lg leading-relaxed text-ink-dim">
             Pick what you want, tell us your table, and we'll bring it over.
