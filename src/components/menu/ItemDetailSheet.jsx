@@ -3,25 +3,29 @@ import { UtensilsCrossed } from 'lucide-react';
 import Sheet from '../ui/Sheet';
 import Button from '../ui/Button';
 import QuantityStepper from '../ui/QuantityStepper';
-
+ 
 export default function ItemDetailSheet({ item, open, onClose, onAdd }) {
   const [quantity, setQuantity] = useState(1);
-
+ 
   useEffect(() => {
     if (open) setQuantity(1);
   }, [open, item?._id]);
-
+ 
   if (!item) return null;
-
+ 
   const lineTotal = item.price * quantity;
-
+ 
   return (
     <Sheet
       open={open}
       onClose={onClose}
       footer={
         <div className="flex items-center gap-3">
-          <QuantityStepper value={quantity} onChange={(q) => setQuantity(Math.max(1, q))} removable={false} />
+          <QuantityStepper
+            value={quantity}
+            onChange={(q) => setQuantity(Math.max(1, q))}
+            removable={false}
+          />
           <Button
             size="lg"
             className="flex-1"
@@ -30,12 +34,12 @@ export default function ItemDetailSheet({ item, open, onClose, onAdd }) {
               onClose();
             }}
           >
-            Add to order · Rs {lineTotal}
+            Add · Rs {lineTotal}
           </Button>
         </div>
       }
     >
-      <div className="relative h-56 sm:h-64">
+      <div className="relative h-56 border-b-2 border-ink sm:h-64">
         {item.image ? (
           <img src={item.image} alt="" className="size-full object-cover" />
         ) : (
@@ -43,18 +47,21 @@ export default function ItemDetailSheet({ item, open, onClose, onAdd }) {
             <UtensilsCrossed size={32} />
           </div>
         )}
-        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-raised to-transparent" />
       </div>
-
-      <div className="px-6 pb-6 pt-1">
+ 
+      <div className="px-6 pb-8 pt-6">
         {item.category?.name && (
-          <p className="mb-2 text-sm text-ink-faint">{item.category.name}</p>
+          <span className="mb-3 inline-block rounded-lg border-2 border-ink bg-raised-2 px-2.5 py-1 text-xs font-bold uppercase tracking-wide">
+            {item.category.name}
+          </span>
         )}
-        <h2 className="font-display text-3xl font-bold">{item.name}</h2>
-        <p className="mt-2 font-display text-xl font-bold text-honey tabular-nums">
+ 
+        <h2 className="font-display text-4xl font-extrabold">{item.name}</h2>
+ 
+        <span className="mt-4 inline-block -rotate-2 rounded-xl border-2 border-ink bg-honey px-3 py-1.5 font-display text-xl font-extrabold tabular-nums">
           Rs {item.price}
-        </p>
-
+        </span>
+ 
         {item.description && (
           <p className="mt-5 text-[15px] leading-relaxed text-ink-dim">{item.description}</p>
         )}
@@ -62,3 +69,4 @@ export default function ItemDetailSheet({ item, open, onClose, onAdd }) {
     </Sheet>
   );
 }
+ 

@@ -1,74 +1,79 @@
 @import "tailwindcss";
-
+ 
 @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600;700&display=swap');
-
+ 
 /* ── Design tokens ─────────────────────────────────────────────
-   Warm charcoal surfaces (kitchen/grill, not tech dashboard),
-   two accents: flame for actions, honey for prices and badges.
+   Warm cream canvas, saturated food colours, ink-black outlines.
+   Bold and loud on purpose — fast-casual, not fine dining.
    ────────────────────────────────────────────────────────────── */
 @theme {
-  --color-ground: #14100e;
-  --color-raised: #1e1815;
-  --color-raised-2: #29211c;
-  --color-line: #342a23;
-
-  --color-ink: #f7f2ea;
-  --color-ink-dim: #a6978a;
-  --color-ink-faint: #6f6156;
-
-  --color-flame: #f2572a;
-  --color-flame-soft: #ff7a4f;
-  --color-honey: #e8b44a;
-  --color-leaf: #74b36c;
-
+  /* Surfaces */
+  --color-ground: #fff4e2;
+  --color-raised: #ffffff;
+  --color-raised-2: #ffe9c9;
+ 
+  /* Ink */
+  --color-ink: #1a1410;
+  --color-ink-dim: #6f6055;
+  --color-ink-faint: #a29386;
+ 
+  /* Lines are deliberately near-black — the chunky outline is the look */
+  --color-line: #1a1410;
+  --color-line-soft: #e4d3b8;
+ 
+  /* Accents */
+  --color-flame: #ff4b26;
+  --color-flame-soft: #ff6b4a;
+  --color-honey: #ffbe16;
+  --color-leaf: #00a06a;
+  --color-berry: #e0359a;
+  --color-sky: #2f7de0;
+ 
+  /* Legacy aliases — the admin pages still use these names */
+  --color-surface: #ffffff;
+  --color-border: #1a1410;
+  --color-muted: #6f6055;
+  --color-accent: #ff4b26;
+  --color-accent-soft: #ff6b4a;
+ 
   --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
   --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
 }
-
+ 
 /* ── Base ─────────────────────────────────────────────────────── */
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 }
-
+ 
 * {
   -webkit-tap-highlight-color: transparent;
 }
-
+ 
 body {
   background-color: var(--color-ground);
   color: var(--color-ink);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
 }
-
+ 
 h1, h2, h3, h4 {
   font-family: var(--font-display);
-  letter-spacing: -0.03em;
-  line-height: 1.05;
+  letter-spacing: -0.035em;
+  line-height: 1;
 }
-
-/* Warm ambient wash behind the page — subtle, one gradient only */
-.page-glow::before {
-  content: '';
-  position: fixed;
-  inset: -20% -10% auto -10%;
-  height: 60vh;
-  background:
-    radial-gradient(60% 55% at 22% 0%, rgba(242, 87, 42, 0.16), transparent 70%),
-    radial-gradient(45% 45% at 82% 8%, rgba(232, 180, 74, 0.09), transparent 70%);
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* Keyboard focus that stays visible on dark surfaces */
+ 
 :focus-visible {
-  outline: 2px solid var(--color-flame-soft);
+  outline: 3px solid var(--color-sky);
   outline-offset: 2px;
   border-radius: 4px;
 }
-
-/* Horizontal scrollers without the scrollbar */
+ 
+/* Playful dotted backdrop — one texture, kept faint */
+.page-dots {
+  background-image: radial-gradient(var(--color-raised-2) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+}
+ 
 .no-scrollbar {
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -76,56 +81,85 @@ h1, h2, h3, h4 {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
-
-/* Fade out the right edge of the category rail so it reads as scrollable */
-.fade-right {
-  -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%);
-  mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+ 
+/* ── The "pop" interaction ─────────────────────────────────────
+   Hard offset shadow, no blur. Lifts on hover, presses on click.
+   This is the signature interaction across the whole interface.
+   ────────────────────────────────────────────────────────────── */
+.pop {
+  box-shadow: 4px 4px 0 var(--color-ink);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
 }
-
+.pop:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--color-ink);
+}
+.pop:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--color-ink);
+}
+ 
+.pop-sm {
+  box-shadow: 3px 3px 0 var(--color-ink);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.pop-sm:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--color-ink);
+}
+.pop-sm:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--color-ink);
+}
+ 
+/* Static version for things that don't respond to pointers */
+.pop-flat { box-shadow: 4px 4px 0 var(--color-ink); }
+.pop-flat-lg { box-shadow: 7px 7px 0 var(--color-ink); }
+ 
 /* ── Motion ───────────────────────────────────────────────────── */
-@keyframes fade-in {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
-
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+ 
 @keyframes rise-in {
-  from { opacity: 0; transform: translateY(14px); }
+  from { opacity: 0; transform: translateY(16px); }
   to   { opacity: 1; transform: none; }
 }
-
+ 
 @keyframes sheet-up {
   from { transform: translateY(100%); }
   to   { transform: none; }
 }
-
+ 
 @keyframes pop-in {
-  0%   { opacity: 0; transform: scale(0.94); }
-  100% { opacity: 1; transform: scale(1); }
+  0%   { opacity: 0; transform: scale(0.92) rotate(-1deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
 }
-
+ 
 @keyframes toast-in {
-  0%   { opacity: 0; transform: translateY(16px) scale(0.96); }
+  0%   { opacity: 0; transform: translateY(18px) scale(0.94); }
   100% { opacity: 1; transform: none; }
 }
-
-@keyframes shimmer {
-  100% { transform: translateX(100%); }
-}
-
+ 
+@keyframes shimmer { 100% { transform: translateX(100%); } }
+ 
 @keyframes bump {
   0%, 100% { transform: scale(1); }
-  40%      { transform: scale(1.18); }
+  40%      { transform: scale(1.25) rotate(-4deg); }
 }
-
-.animate-fade-in  { animation: fade-in 0.25s ease both; }
+ 
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0); }
+  25%      { transform: rotate(-2.5deg); }
+  75%      { transform: rotate(2.5deg); }
+}
+ 
+.animate-fade-in  { animation: fade-in 0.22s ease both; }
 .animate-rise-in  { animation: rise-in 0.42s cubic-bezier(0.22, 1, 0.36, 1) both; }
-.animate-sheet-up { animation: sheet-up 0.34s cubic-bezier(0.22, 1, 0.36, 1) both; }
-.animate-pop-in   { animation: pop-in 0.26s cubic-bezier(0.22, 1, 0.36, 1) both; }
-.animate-toast-in { animation: toast-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-sheet-up { animation: sheet-up 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-pop-in   { animation: pop-in 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.animate-toast-in { animation: toast-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
 .animate-bump     { animation: bump 0.34s ease; }
-
-/* Skeleton shimmer */
+.animate-wiggle   { animation: wiggle 0.4s ease; }
+ 
 .skeleton {
   position: relative;
   overflow: hidden;
@@ -136,16 +170,15 @@ h1, h2, h3, h4 {
   position: absolute;
   inset: 0;
   transform: translateX(-100%);
-  background: linear-gradient(90deg, transparent, rgba(247, 242, 234, 0.06), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
   animation: shimmer 1.4s infinite;
 }
-
+ 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+  .pop:hover, .pop-sm:hover { transform: none; }
 }
