@@ -387,9 +387,7 @@ export default function MenuItems() {
               <Flame size={18} strokeWidth={2.6} className="mt-0.5 shrink-0 text-flame" />
               <span>
                 <span className="block text-sm font-bold">Nutrition (per serving)</span>
-                <span className="mt-0.5 block text-[13px] text-ink-dim">
-                  Optional. Khaali chhod do to menu pe kuch nahi dikhega.
-                </span>
+
               </span>
             </div>
 
