@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Plus, Pencil, Trash2, UtensilsCrossed, Star } from 'lucide-react';
+import { Plus, Pencil, Trash2, UtensilsCrossed, Star, Flame } from 'lucide-react';
 import API from '../../api/axios';
 import Sheet from '../../components/ui/Sheet';
 import Button from '../../components/ui/Button';
@@ -11,7 +11,14 @@ const BLANK = {
   category: '',
   image: '',
   isFeatured: false,
+  calories: '',
+  protein: '',
+  carbs: '',
+  fat: '',
 };
+
+// Khaali input → null (set nahi kiya), warna number
+const numOrNull = (v) => (v === '' || v === null || v === undefined ? null : Number(v));
 
 export default function MenuItems() {
   const [items, setItems] = useState([]);
@@ -72,6 +79,11 @@ export default function MenuItems() {
       category: item.category?._id ?? item.category ?? '',
       image: item.image ?? '',
       isFeatured: Boolean(item.isFeatured),
+      // null ko '' banao warna input "null" likh deta hai
+      calories: item.calories ?? '',
+      protein: item.protein ?? '',
+      carbs: item.carbs ?? '',
+      fat: item.fat ?? '',
     });
     setFormError('');
     setSheetOpen(true);
@@ -106,7 +118,14 @@ export default function MenuItems() {
     setFormError('');
     setSaving(true);
 
-    const payload = { ...form, price: Number(form.price) };
+    const payload = {
+      ...form,
+      price: Number(form.price),
+      calories: numOrNull(form.calories),
+      protein: numOrNull(form.protein),
+      carbs: numOrNull(form.carbs),
+      fat: numOrNull(form.fat),
+    };
 
     try {
       if (editingId) {
@@ -158,6 +177,10 @@ export default function MenuItems() {
   const field =
     'w-full rounded-2xl bg-ground px-4 py-3 font-medium outline-none placeholder:text-ink-faint';
 
+  const missingCalories = items.filter(
+    (i) => i.calories === null || i.calories === undefined
+  ).length;
+
   return (
     <>
       <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
@@ -165,6 +188,9 @@ export default function MenuItems() {
           <h1 className="font-display text-4xl font-extrabold sm:text-5xl">Menu items</h1>
           <p className="mt-2 text-ink-dim">
             {items.length} {items.length === 1 ? 'dish' : 'dishes'} on your menu
+            {missingCalories > 0 && (
+              <span className="text-ink-faint"> · {missingCalories} without calories</span>
+            )}
           </p>
         </div>
         <Button onClick={openNew} size="lg">
@@ -222,8 +248,14 @@ export default function MenuItems() {
                       {item.price}
                     </span>
                   </div>
-                  <p className="mt-0.5 truncate text-[13px] text-ink-dim">
-                    {item.category?.name ?? 'Uncategorised'}
+                  <p className="mt-0.5 flex items-center gap-1.5 truncate text-[13px] text-ink-dim">
+                    <span className="truncate">{item.category?.name ?? 'Uncategorised'}</span>
+                    {item.calories !== null && item.calories !== undefined && (
+                      <span className="flex shrink-0 items-center gap-0.5 font-semibold text-ink-faint tabular-nums">
+                        <Flame size={11} strokeWidth={2.8} />
+                        {item.calories}
+                      </span>
+                    )}
                   </p>
                 </div>
 
@@ -347,6 +379,82 @@ export default function MenuItems() {
               placeholder="Juicy beef patty with smoked cheddar"
               className={`${field} resize-none`}
             />
+          </div>
+
+          {/* ── Nutrition — sab optional ───────────────────── */}
+          <div className="rounded-2xl bg-ground p-4">
+            <div className="mb-3 flex items-start gap-2.5">
+              <Flame size={18} strokeWidth={2.6} className="mt-0.5 shrink-0 text-flame" />
+              <span>
+                <span className="block text-sm font-bold">Nutrition (per serving)</span>
+                <span className="mt-0.5 block text-[13px] text-ink-dim">
+                  Optional. Khaali chhod do to menu pe kuch nahi dikhega.
+                </span>
+              </span>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <div>
+                <label htmlFor="calories" className="mb-1.5 block text-xs font-bold text-ink-dim">
+                  Calories
+                </label>
+                <input
+                  id="calories"
+                  type="number"
+                  min="0"
+                  max="5000"
+                  value={form.calories}
+                  onChange={(e) => setForm({ ...form, calories: e.target.value })}
+                  placeholder="590"
+                  className="w-full rounded-xl bg-raised px-3 py-2.5 font-medium tabular-nums outline-none placeholder:text-ink-faint"
+                />
+              </div>
+              <div>
+                <label htmlFor="protein" className="mb-1.5 block text-xs font-bold text-ink-dim">
+                  Protein (g)
+                </label>
+                <input
+                  id="protein"
+                  type="number"
+                  min="0"
+                  max="500"
+                  value={form.protein}
+                  onChange={(e) => setForm({ ...form, protein: e.target.value })}
+                  placeholder="27"
+                  className="w-full rounded-xl bg-raised px-3 py-2.5 font-medium tabular-nums outline-none placeholder:text-ink-faint"
+                />
+              </div>
+              <div>
+                <label htmlFor="carbs" className="mb-1.5 block text-xs font-bold text-ink-dim">
+                  Carbs (g)
+                </label>
+                <input
+                  id="carbs"
+                  type="number"
+                  min="0"
+                  max="500"
+                  value={form.carbs}
+                  onChange={(e) => setForm({ ...form, carbs: e.target.value })}
+                  placeholder="52"
+                  className="w-full rounded-xl bg-raised px-3 py-2.5 font-medium tabular-nums outline-none placeholder:text-ink-faint"
+                />
+              </div>
+              <div>
+                <label htmlFor="fat" className="mb-1.5 block text-xs font-bold text-ink-dim">
+                  Fat (g)
+                </label>
+                <input
+                  id="fat"
+                  type="number"
+                  min="0"
+                  max="500"
+                  value={form.fat}
+                  onChange={(e) => setForm({ ...form, fat: e.target.value })}
+                  placeholder="30"
+                  className="w-full rounded-xl bg-raised px-3 py-2.5 font-medium tabular-nums outline-none placeholder:text-ink-faint"
+                />
+              </div>
+            </div>
           </div>
 
           <div>

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Store, Check } from 'lucide-react';
+import { Store, Check, MessageCircle, ShieldAlert } from 'lucide-react';
 import API from '../../api/axios';
 import Button from '../../components/ui/Button';
 
@@ -9,6 +9,7 @@ const BLANK = {
   logo: '',
   address: '',
   phone: '',
+  whatsappNumber: '',
   totalTables: 10,
   isOpen: true,
 };
@@ -26,7 +27,8 @@ export default function Settings() {
 
     const fetchSettings = async () => {
       try {
-        const { data } = await API.get('/restaurant');
+        // /restaurant/admin — public wala route whatsappNumber nahi deta
+        const { data } = await API.get('/restaurant/admin');
         if (!cancelled) {
           setForm({
             name: data.name ?? '',
@@ -34,6 +36,7 @@ export default function Settings() {
             logo: data.logo ?? '',
             address: data.address ?? '',
             phone: data.phone ?? '',
+            whatsappNumber: data.whatsappNumber ?? '',
             totalTables: data.totalTables ?? 10,
             isOpen: data.isOpen ?? true,
           });
@@ -222,6 +225,36 @@ export default function Settings() {
           <p className="mt-1.5 text-[13px] text-ink-dim">
             When closed, customers can still browse but cannot place an order.
           </p>
+        </div>
+
+        {/* ── WhatsApp alerts ──────────────────────────── */}
+        <div className="border-t border-line pt-5">
+          <label
+            htmlFor="whatsappNumber"
+            className="mb-1.5 flex items-center gap-2 text-sm font-bold"
+          >
+            <MessageCircle size={16} strokeWidth={2.6} className="text-flame" />
+            WhatsApp alerts
+          </label>
+          <input
+            id="whatsappNumber"
+            type="tel"
+            value={form.whatsappNumber}
+            onChange={(e) => set('whatsappNumber', e.target.value)}
+            placeholder="+92 300 1234567"
+            className={field}
+          />
+          <p className="mt-1.5 text-[13px] text-ink-dim">
+            Every new order pings this number. Leave it empty to turn alerts off.
+          </p>
+
+          <div className="mt-3 flex items-start gap-2.5 rounded-2xl bg-ground p-3.5">
+            <ShieldAlert size={17} strokeWidth={2.4} className="mt-0.5 shrink-0 text-flame" />
+            <p className="text-[13px] leading-snug text-ink-dim">
+              Use a number the restaurant owns — the counter phone or the manager&apos;s business
+              line. Not a waiter&apos;s personal number.
+            </p>
+          </div>
         </div>
 
         <div className="grid gap-4 border-t border-line pt-5 sm:grid-cols-2">

@@ -42,6 +42,7 @@ export function CartProvider({ children }) {
           name: item.name,
           price: item.price,
           image: item.image,
+          calories: item.calories ?? null, // sirf display ke liye — order server se banta hai
           quantity,
         },
       ];
@@ -65,10 +66,30 @@ export function CartProvider({ children }) {
   const value = useMemo(() => {
     const count = lines.reduce((sum, l) => sum + l.quantity, 0);
     const total = lines.reduce((sum, l) => sum + l.price * l.quantity, 0);
+
+    // Calories ka total — jin items pe calories set nahi, woh 0 ginte hain
+    const totalCalories = lines.reduce(
+      (sum, l) => sum + (Number(l.calories) || 0) * l.quantity,
+      0
+    );
+    // Agar kisi item ki calories missing hai to total adhoora hai — "~" lagane ke liye
+    const caloriesComplete = lines.every((l) => Number.isFinite(Number(l.calories)));
+
     const quantityOf = (menuItemId) =>
       lines.find((l) => l.menuItem === menuItemId)?.quantity ?? 0;
 
-    return { lines, count, total, quantityOf, add, setQuantity, remove, clear };
+    return {
+      lines,
+      count,
+      total,
+      totalCalories,
+      caloriesComplete,
+      quantityOf,
+      add,
+      setQuantity,
+      remove,
+      clear,
+    };
   }, [lines, add, setQuantity, remove, clear]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

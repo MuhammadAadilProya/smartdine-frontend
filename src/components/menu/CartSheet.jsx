@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AlertCircle, Moon } from 'lucide-react';
+import { AlertCircle, Flame, Moon } from 'lucide-react';
 import Sheet from '../ui/Sheet';
 import Button from '../ui/Button';
 import QuantityStepper from '../ui/QuantityStepper';
@@ -14,7 +14,7 @@ export default function CartSheet({
   tableCount = 10,
   closed = false,
 }) {
-  const { lines, total, setQuantity } = useCart();
+  const { lines, total, totalCalories, caloriesComplete, setQuantity } = useCart();
   const [tableNumber, setTableNumber] = useState('');
   const [error, setError] = useState('');
 
@@ -36,12 +36,25 @@ export default function CartSheet({
       title="Your order"
       footer={
         <>
-          <div className="mb-4 flex items-center justify-between">
-            <span className="font-display text-lg font-extrabold">Total</span>
+          <div className="mb-4 flex items-end justify-between gap-3">
+            <div>
+              <span className="block font-display text-lg font-extrabold">Total</span>
+
+              {/* Kisi item ki calories missing ho to "~" — total adhoora hai */}
+              {totalCalories > 0 && (
+                <span className="mt-0.5 flex items-center gap-1 text-[13px] font-bold text-ink-faint tabular-nums">
+                  <Flame size={12} strokeWidth={2.8} className="text-flame/70" />
+                  {caloriesComplete ? '' : '~'}
+                  {totalCalories.toLocaleString()} kcal
+                </span>
+              )}
+            </div>
+
             <span className="font-display text-2xl font-extrabold text-flame tabular-nums">
               Rs {total}
             </span>
           </div>
+
           <Button size="lg" full onClick={submit} disabled={placing || closed || lines.length === 0}>
             {closed ? 'Kitchen is closed' : placing ? 'Placing your order…' : 'Place order'}
           </Button>
@@ -58,24 +71,32 @@ export default function CartSheet({
       )}
 
       <div className="space-y-3 px-6 pb-6">
-        {lines.map((line) => (
-          <div key={line.menuItem} className="flex items-center gap-3 rounded-2xl bg-ground p-3">
-            <DishTile src={line.image} className="size-14 shrink-0" iconSize={22} rounded="rounded-xl" />
+        {lines.map((line) => {
+          const kcal = Number(line.calories);
+          const showKcal = Number.isFinite(kcal);
 
-            <div className="min-w-0 flex-1">
-              <p className="truncate font-bold">{line.name}</p>
-              <p className="text-sm font-semibold text-ink-dim tabular-nums">
-                Rs {line.price * line.quantity}
-              </p>
+          return (
+            <div key={line.menuItem} className="flex items-center gap-3 rounded-2xl bg-ground p-3">
+              <DishTile src={line.image} className="size-14 shrink-0" iconSize={22} rounded="rounded-xl" />
+
+              <div className="min-w-0 flex-1">
+                <p className="truncate font-bold">{line.name}</p>
+                <p className="text-sm font-semibold text-ink-dim tabular-nums">
+                  Rs {line.price * line.quantity}
+                  {showKcal && (
+                    <span className="font-bold text-ink-faint"> · {kcal * line.quantity} kcal</span>
+                  )}
+                </p>
+              </div>
+
+              <QuantityStepper
+                size="sm"
+                value={line.quantity}
+                onChange={(q) => setQuantity(line.menuItem, q)}
+              />
             </div>
-
-            <QuantityStepper
-              size="sm"
-              value={line.quantity}
-              onChange={(q) => setQuantity(line.menuItem, q)}
-            />
-          </div>
-        ))}
+          );
+        })}
       </div>
 
       <div className="bg-ground px-6 py-6">

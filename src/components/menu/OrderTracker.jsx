@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Check, ReceiptText, Flame, HandPlatter, PartyPopper } from 'lucide-react';
+import { Check, ReceiptText, Flame, HandPlatter, PartyPopper, MessageCircle } from 'lucide-react';
 import API from '../../api/axios';
 import Button from '../ui/Button';
+import { receiptWhatsAppUrl } from '../../utils/receipt';
 
 const STEPS = [
   { key: 'pending', label: 'Order placed', note: 'The kitchen has your order', icon: ReceiptText },
@@ -11,7 +12,7 @@ const STEPS = [
 
 const RANK = { pending: 0, preparing: 1, served: 2, completed: 2 };
 
-export default function OrderTracker({ orderId, onBack, onFinished }) {
+export default function OrderTracker({ orderId, onBack, onFinished, restaurantName = 'SmartDine' }) {
   const [order, setOrder] = useState(null);
   const [error, setError] = useState('');
 
@@ -121,7 +122,21 @@ export default function OrderTracker({ orderId, onBack, onFinished }) {
             </div>
           )}
 
-          <Button size="lg" full className="mt-7" onClick={onBack}>
+          {/* Customer apni receipt khud ko bhejta hai. Link mein koi number
+              nahi — WhatsApp contact picker kholta hai. */}
+          {order && (
+            <a
+              href={receiptWhatsAppUrl(order, restaurantName)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-6 flex w-full items-center justify-center gap-2.5 rounded-2xl bg-raised-2 py-3.5 font-display font-extrabold text-flame transition-colors hover:bg-honey/55"
+            >
+              <MessageCircle size={19} strokeWidth={2.6} />
+              Save my receipt
+            </a>
+          )}
+
+          <Button size="lg" full className="mt-3" onClick={onBack}>
             Back to the menu
           </Button>
         </div>

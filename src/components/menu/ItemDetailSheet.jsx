@@ -3,6 +3,7 @@ import Sheet from '../ui/Sheet';
 import Button from '../ui/Button';
 import QuantityStepper from '../ui/QuantityStepper';
 import DishTile from './DishTile';
+import { NutritionStrip } from './Nutrition';
 
 export default function ItemDetailSheet({ item, open, onClose, onAdd }) {
   const [quantity, setQuantity] = useState(1);
@@ -14,6 +15,8 @@ export default function ItemDetailSheet({ item, open, onClose, onAdd }) {
   if (!item) return null;
 
   const lineTotal = item.price * quantity;
+  const hasCalories = item.calories !== null && item.calories !== undefined;
+  const lineCalories = hasCalories ? Number(item.calories) * quantity : null;
 
   return (
     <Sheet
@@ -56,6 +59,20 @@ export default function ItemDetailSheet({ item, open, onClose, onAdd }) {
 
         {item.description && (
           <p className="mt-4 text-[15px] leading-relaxed text-ink-dim">{item.description}</p>
+        )}
+
+        <NutritionStrip
+          calories={item.calories}
+          protein={item.protein}
+          carbs={item.carbs}
+          fat={item.fat}
+        />
+
+        {/* 2 se zyada mangwa rahe ho to total kcal — quantity badalte hi update hota hai */}
+        {lineCalories !== null && quantity > 1 && (
+          <p className="mt-3 text-[13px] font-semibold text-ink-dim tabular-nums">
+            {quantity} × {Number(item.calories)} = {lineCalories} kcal
+          </p>
         )}
       </div>
     </Sheet>

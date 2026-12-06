@@ -1,6 +1,7 @@
 import { Plus, Star } from 'lucide-react';
 import QuantityStepper from '../ui/QuantityStepper';
 import DishTile from './DishTile';
+import { CaloriesTag } from './Nutrition';
 
 export default function MenuItemCard({ item, quantity, onAdd, onChangeQuantity, onOpen, index = 0 }) {
   const soldOut = !item.available;
@@ -56,6 +57,9 @@ export default function MenuItemCard({ item, quantity, onAdd, onChangeQuantity, 
         </button>
 
         <div className="mt-auto pt-3">
+          {/* Calories set na ho to yeh kuch render nahi karta — gap bhi nahi aata */}
+          <CaloriesTag calories={item.calories} className="mb-1.5" />
+
           <div className="flex items-center justify-between gap-2">
             <span className="font-display text-[15px] font-extrabold text-flame tabular-nums">
               Rs {item.price}

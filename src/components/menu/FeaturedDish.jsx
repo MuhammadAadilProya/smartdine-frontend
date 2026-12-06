@@ -4,6 +4,7 @@
  */
 export default function FeaturedDish({ item, onAdd, onOpen }) {
   const soldOut = !item.available;
+  const showKcal = item.calories !== null && item.calories !== undefined;
 
   return (
     <section className="pop relative overflow-hidden rounded-3xl">
@@ -48,6 +49,11 @@ export default function FeaturedDish({ item, onAdd, onOpen }) {
         <div className="mt-4 flex items-center justify-between gap-3">
           <span className="font-display text-xl font-extrabold text-white tabular-nums">
             Rs {item.price}
+            {showKcal && (
+              <span className="ml-2 text-sm font-bold text-white/70">
+                · {Number(item.calories)} kcal
+              </span>
+            )}
           </span>
 
           {soldOut ? (
