@@ -1,20 +1,20 @@
 import { useEffect, useState } from 'react';
-import { UtensilsCrossed } from 'lucide-react';
 import Sheet from '../ui/Sheet';
 import Button from '../ui/Button';
 import QuantityStepper from '../ui/QuantityStepper';
- 
+import DishTile from './DishTile';
+
 export default function ItemDetailSheet({ item, open, onClose, onAdd }) {
   const [quantity, setQuantity] = useState(1);
- 
+
   useEffect(() => {
     if (open) setQuantity(1);
   }, [open, item?._id]);
- 
+
   if (!item) return null;
- 
+
   const lineTotal = item.price * quantity;
- 
+
   return (
     <Sheet
       open={open}
@@ -39,34 +39,25 @@ export default function ItemDetailSheet({ item, open, onClose, onAdd }) {
         </div>
       }
     >
-      <div className="relative h-56 border-b-2 border-ink sm:h-64">
-        {item.image ? (
-          <img src={item.image} alt="" className="size-full object-cover" />
-        ) : (
-          <div className="flex size-full items-center justify-center bg-raised-2 text-ink-faint">
-            <UtensilsCrossed size={32} />
-          </div>
-        )}
-      </div>
- 
+      <DishTile src={item.image} className="h-56 w-full sm:h-64" iconSize={44} rounded="rounded-none" />
+
       <div className="px-6 pb-8 pt-6">
         {item.category?.name && (
-          <span className="mb-3 inline-block rounded-lg border-2 border-ink bg-raised-2 px-2.5 py-1 text-xs font-bold uppercase tracking-wide">
+          <span className="mb-3 inline-block rounded-full bg-raised-2 px-3 py-1 text-xs font-bold text-flame">
             {item.category.name}
           </span>
         )}
- 
-        <h2 className="font-display text-4xl font-extrabold">{item.name}</h2>
- 
-        <span className="mt-4 inline-block -rotate-2 rounded-xl border-2 border-ink bg-honey px-3 py-1.5 font-display text-xl font-extrabold tabular-nums">
+
+        <h2 className="font-display text-3xl font-extrabold">{item.name}</h2>
+
+        <p className="mt-3 font-display text-xl font-extrabold text-flame tabular-nums">
           Rs {item.price}
-        </span>
- 
+        </p>
+
         {item.description && (
-          <p className="mt-5 text-[15px] leading-relaxed text-ink-dim">{item.description}</p>
+          <p className="mt-4 text-[15px] leading-relaxed text-ink-dim">{item.description}</p>
         )}
       </div>
     </Sheet>
   );
 }
- 

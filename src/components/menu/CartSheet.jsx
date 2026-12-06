@@ -1,15 +1,23 @@
 import { useState } from 'react';
-import { AlertCircle, UtensilsCrossed } from 'lucide-react';
+import { AlertCircle, Moon } from 'lucide-react';
 import Sheet from '../ui/Sheet';
 import Button from '../ui/Button';
 import QuantityStepper from '../ui/QuantityStepper';
+import DishTile from './DishTile';
 import { useCart } from '../../context/CartContext';
- 
-export default function CartSheet({ open, onClose, onPlaceOrder, placing, tableCount = 10 }) {
+
+export default function CartSheet({
+  open,
+  onClose,
+  onPlaceOrder,
+  placing,
+  tableCount = 10,
+  closed = false,
+}) {
   const { lines, total, setQuantity } = useCart();
   const [tableNumber, setTableNumber] = useState('');
   const [error, setError] = useState('');
- 
+
   const submit = () => {
     if (!tableNumber) {
       setError('Pick your table so we know where to bring this.');
@@ -18,7 +26,9 @@ export default function CartSheet({ open, onClose, onPlaceOrder, placing, tableC
     setError('');
     onPlaceOrder(Number(tableNumber));
   };
- 
+
+  const tables = Array.from({ length: Math.max(1, Number(tableCount) || 10) }, (_, i) => i + 1);
+
   return (
     <Sheet
       open={open}
@@ -27,42 +37,38 @@ export default function CartSheet({ open, onClose, onPlaceOrder, placing, tableC
       footer={
         <>
           <div className="mb-4 flex items-center justify-between">
-            <span className="font-display text-xl font-extrabold">Total</span>
-            <span className="-rotate-1 rounded-xl border-2 border-ink bg-honey px-3 py-1.5 font-display text-2xl font-extrabold tabular-nums">
+            <span className="font-display text-lg font-extrabold">Total</span>
+            <span className="font-display text-2xl font-extrabold text-flame tabular-nums">
               Rs {total}
             </span>
           </div>
-          <Button size="lg" full onClick={submit} disabled={placing || lines.length === 0}>
-            {placing ? 'Placing your order…' : 'Place order'}
+          <Button size="lg" full onClick={submit} disabled={placing || closed || lines.length === 0}>
+            {closed ? 'Kitchen is closed' : placing ? 'Placing your order…' : 'Place order'}
           </Button>
         </>
       }
     >
+      {closed && (
+        <div className="mx-6 mb-5 flex items-start gap-3 rounded-2xl bg-raised-2 px-4 py-3">
+          <Moon size={18} strokeWidth={2.4} className="mt-0.5 shrink-0 text-flame" />
+          <p className="text-sm font-semibold text-ink-dim">
+            Ordering is paused until the kitchen opens. Your picks stay saved.
+          </p>
+        </div>
+      )}
+
       <div className="space-y-3 px-6 pb-6">
         {lines.map((line) => (
-          <div
-            key={line.menuItem}
-            className="flex items-center gap-3 rounded-2xl border-2 border-ink bg-ground p-3"
-          >
-            {line.image ? (
-              <img
-                src={line.image}
-                alt=""
-                className="size-14 shrink-0 rounded-xl border-2 border-ink object-cover"
-              />
-            ) : (
-              <div className="flex size-14 shrink-0 items-center justify-center rounded-xl border-2 border-ink bg-raised-2 text-ink-faint">
-                <UtensilsCrossed size={18} />
-              </div>
-            )}
- 
+          <div key={line.menuItem} className="flex items-center gap-3 rounded-2xl bg-ground p-3">
+            <DishTile src={line.image} className="size-14 shrink-0" iconSize={22} rounded="rounded-xl" />
+
             <div className="min-w-0 flex-1">
               <p className="truncate font-bold">{line.name}</p>
-              <p className="text-sm font-medium text-ink-dim tabular-nums">
+              <p className="text-sm font-semibold text-ink-dim tabular-nums">
                 Rs {line.price * line.quantity}
               </p>
             </div>
- 
+
             <QuantityStepper
               size="sm"
               value={line.quantity}
@@ -71,30 +77,32 @@ export default function CartSheet({ open, onClose, onPlaceOrder, placing, tableC
           </div>
         ))}
       </div>
- 
-      <div className="border-t-2 border-ink bg-ground px-6 py-6">
-        <p className="mb-3 font-display text-xl font-extrabold">Which table are you at?</p>
- 
+
+      <div className="bg-ground px-6 py-6">
+        <p className="mb-3 font-display text-lg font-extrabold">Which table are you at?</p>
+
         <div className="grid grid-cols-5 gap-2.5">
-          {Array.from({ length: tableCount }, (_, i) => i + 1).map((n) => (
+          {tables.map((n) => (
             <button
               key={n}
               onClick={() => {
                 setTableNumber(String(n));
                 setError('');
               }}
-              className={`pop-sm h-12 rounded-xl border-2 border-ink font-display text-lg font-extrabold tabular-nums ${
-                String(n) === tableNumber ? 'bg-leaf text-white' : 'bg-raised text-ink'
+              className={`h-12 rounded-2xl font-display text-lg font-extrabold tabular-nums transition-colors ${
+                String(n) === tableNumber
+                  ? 'bg-leaf text-white'
+                  : 'pop-sm bg-raised text-ink-dim hover:text-ink'
               }`}
             >
               {n}
             </button>
           ))}
         </div>
- 
+
         {error && (
-          <p className="mt-4 flex items-center gap-2 text-sm font-semibold text-flame">
-            <AlertCircle size={16} strokeWidth={2.5} className="shrink-0" />
+          <p className="mt-4 flex items-center gap-2 text-sm font-semibold text-berry">
+            <AlertCircle size={16} strokeWidth={2.4} className="shrink-0" />
             {error}
           </p>
         )}

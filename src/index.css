@@ -1,79 +1,95 @@
 @import "tailwindcss";
- 
-@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600;700&display=swap');
- 
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
 /* ── Design tokens ─────────────────────────────────────────────
-   Warm cream canvas, saturated food colours, ink-black outlines.
-   Bold and loud on purpose — fast-casual, not fine dining.
+   "At your table" — warm ivory, roasted amber, soft lifted cards.
+   Evening restaurant warmth, not an app chrome.
    ────────────────────────────────────────────────────────────── */
 @theme {
   /* Surfaces */
-  --color-ground: #fff4e2;
+  --color-ground: #fff9f0;
   --color-raised: #ffffff;
-  --color-raised-2: #ffe9c9;
- 
+  --color-raised-2: #ffebd2;
+
   /* Ink */
-  --color-ink: #1a1410;
-  --color-ink-dim: #6f6055;
-  --color-ink-faint: #a29386;
- 
-  /* Lines are deliberately near-black — the chunky outline is the look */
-  --color-line: #1a1410;
-  --color-line-soft: #e4d3b8;
- 
+  --color-ink: #231a14;
+  --color-ink-dim: #6d5b4c;
+  --color-ink-faint: #a1907f;
+
+  /* Lines are soft now — the look is shadow, not outline */
+  --color-line: #f0e4d4;
+  --color-line-soft: #f6eddf;
+
   /* Accents */
-  --color-flame: #ff4b26;
-  --color-flame-soft: #ff6b4a;
-  --color-honey: #ffbe16;
-  --color-leaf: #00a06a;
-  --color-berry: #e0359a;
-  --color-sky: #2f7de0;
- 
-  /* Legacy aliases — the admin pages still use these names */
+  --color-flame: #a44e13;       /* actions — white text passes on this */
+  --color-flame-soft: #c96a22;  /* hover, decorative */
+  --color-honey: #f5c06a;       /* highlights, price chips */
+  --color-leaf: #2f6b4f;        /* success, served */
+  --color-berry: #a8453c;
+  --color-sky: #3f6f93;
+
+  /* Legacy aliases — purane admin classes abhi bhi chalein */
   --color-surface: #ffffff;
-  --color-border: #1a1410;
-  --color-muted: #6f6055;
-  --color-accent: #ff4b26;
-  --color-accent-soft: #ff6b4a;
- 
-  --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
-  --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --color-border: #f0e4d4;
+  --color-muted: #6d5b4c;
+  --color-accent: #a44e13;
+  --color-accent-soft: #c96a22;
+
+  --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
 }
- 
+
 /* ── Base ─────────────────────────────────────────────────────── */
 :root {
   color-scheme: light;
 }
- 
+
 * {
   -webkit-tap-highlight-color: transparent;
 }
- 
+
 body {
   background-color: var(--color-ground);
   color: var(--color-ink);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
 }
- 
+
 h1, h2, h3, h4 {
   font-family: var(--font-display);
-  letter-spacing: -0.035em;
-  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
 }
- 
+
 :focus-visible {
-  outline: 3px solid var(--color-sky);
+  outline: 2px solid var(--color-flame-soft);
   outline-offset: 2px;
-  border-radius: 4px;
+  border-radius: 6px;
 }
- 
-/* Playful dotted backdrop — one texture, kept faint */
+
+/* Browser apna clear (×) button lagata hai search fields pe — hamara apna
+   button hai, warna do cross dikhte hain */
+input[type='search']::-webkit-search-cancel-button,
+input[type='search']::-webkit-search-decoration,
+input[type='search']::-webkit-search-results-button,
+input[type='search']::-webkit-search-results-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Borders ab soft hain — components mein `border-ink` likha hai,
+   use yahan warm hairline bana diya taake har file chhoonі na pade */
+.border-ink {
+  border-color: var(--color-line);
+}
+
+/* Pehle dotted texture thi; warm look saaf background maangta hai */
 .page-dots {
-  background-image: radial-gradient(var(--color-raised-2) 1.5px, transparent 1.5px);
-  background-size: 22px 22px;
+  background-image: none;
 }
- 
+
 .no-scrollbar {
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -81,99 +97,101 @@ h1, h2, h3, h4 {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
- 
-/* ── The "pop" interaction ─────────────────────────────────────
-   Hard offset shadow, no blur. Lifts on hover, presses on click.
-   This is the signature interaction across the whole interface.
+
+.fade-right {
+  -webkit-mask-image: linear-gradient(to right, #000 90%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 90%, transparent 100%);
+}
+
+/* ── Lift ──────────────────────────────────────────────────────
+   Hard offset shadows ki jagah ab soft warm lift. Class ke naam
+   wahi rakhe hain (pop, pop-sm…) taake components badalne na paden.
    ────────────────────────────────────────────────────────────── */
 .pop {
-  box-shadow: 4px 4px 0 var(--color-ink);
-  transition: transform 0.16s ease, box-shadow 0.16s ease;
+  box-shadow: 0 1px 3px rgba(60, 38, 20, 0.06), 0 12px 28px rgba(60, 38, 20, 0.08);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 .pop:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 var(--color-ink);
+  transform: translateY(-2px);
+  box-shadow: 0 2px 5px rgba(60, 38, 20, 0.07), 0 18px 36px rgba(60, 38, 20, 0.11);
 }
 .pop:active {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 var(--color-ink);
+  transform: translateY(0);
+  box-shadow: 0 1px 2px rgba(60, 38, 20, 0.07);
 }
- 
+
 .pop-sm {
-  box-shadow: 3px 3px 0 var(--color-ink);
-  transition: transform 0.16s ease, box-shadow 0.16s ease;
+  box-shadow: 0 1px 2px rgba(60, 38, 20, 0.05), 0 6px 16px rgba(60, 38, 20, 0.07);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 .pop-sm:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0 var(--color-ink);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(60, 38, 20, 0.06), 0 10px 22px rgba(60, 38, 20, 0.09);
 }
 .pop-sm:active {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 var(--color-ink);
+  transform: translateY(0);
+  box-shadow: 0 1px 2px rgba(60, 38, 20, 0.06);
 }
- 
-/* Static version for things that don't respond to pointers */
-.pop-flat { box-shadow: 4px 4px 0 var(--color-ink); }
-.pop-flat-lg { box-shadow: 7px 7px 0 var(--color-ink); }
- 
+
+.pop-flat {
+  box-shadow: 0 1px 3px rgba(60, 38, 20, 0.05), 0 10px 24px rgba(60, 38, 20, 0.07);
+}
+.pop-flat-lg {
+  box-shadow: 0 2px 6px rgba(60, 38, 20, 0.07), 0 22px 48px rgba(60, 38, 20, 0.12);
+}
+
 /* ── Motion ───────────────────────────────────────────────────── */
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
- 
+
 @keyframes rise-in {
-  from { opacity: 0; transform: translateY(16px); }
+  from { opacity: 0; transform: translateY(14px); }
   to   { opacity: 1; transform: none; }
 }
- 
+
 @keyframes sheet-up {
   from { transform: translateY(100%); }
   to   { transform: none; }
 }
- 
+
 @keyframes pop-in {
-  0%   { opacity: 0; transform: scale(0.92) rotate(-1deg); }
-  100% { opacity: 1; transform: scale(1) rotate(0); }
+  0%   { opacity: 0; transform: scale(0.96); }
+  100% { opacity: 1; transform: scale(1); }
 }
- 
+
 @keyframes toast-in {
-  0%   { opacity: 0; transform: translateY(18px) scale(0.94); }
+  0%   { opacity: 0; transform: translateY(16px) scale(0.96); }
   100% { opacity: 1; transform: none; }
 }
- 
+
 @keyframes shimmer { 100% { transform: translateX(100%); } }
- 
+
 @keyframes bump {
   0%, 100% { transform: scale(1); }
-  40%      { transform: scale(1.25) rotate(-4deg); }
+  40%      { transform: scale(1.18); }
 }
- 
-@keyframes wiggle {
-  0%, 100% { transform: rotate(0); }
-  25%      { transform: rotate(-2.5deg); }
-  75%      { transform: rotate(2.5deg); }
-}
- 
+
 .animate-fade-in  { animation: fade-in 0.22s ease both; }
 .animate-rise-in  { animation: rise-in 0.42s cubic-bezier(0.22, 1, 0.36, 1) both; }
 .animate-sheet-up { animation: sheet-up 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }
-.animate-pop-in   { animation: pop-in 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
-.animate-toast-in { animation: toast-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
-.animate-bump     { animation: bump 0.34s ease; }
-.animate-wiggle   { animation: wiggle 0.4s ease; }
- 
+.animate-pop-in   { animation: pop-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-toast-in { animation: toast-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-bump     { animation: bump 0.32s ease; }
+.animate-wiggle   { animation: bump 0.32s ease; }
+
 .skeleton {
   position: relative;
   overflow: hidden;
-  background-color: var(--color-raised-2);
+  background-color: #f6eddf;
 }
 .skeleton::after {
   content: '';
   position: absolute;
   inset: 0;
   transform: translateX(-100%);
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
   animation: shimmer 1.4s infinite;
 }
- 
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
