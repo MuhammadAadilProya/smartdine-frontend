@@ -40,7 +40,7 @@ export default function CartSheet({
             <div>
               <span className="block font-display text-lg font-extrabold">Total</span>
 
-              {/* Kisi item ki calories missing ho to "~" — total adhoora hai */}
+              {/* Kisi line ki calories missing hon to "~" — total adhoora hai */}
               {totalCalories > 0 && (
                 <span className="mt-0.5 flex items-center gap-1 text-[13px] font-bold text-ink-faint tabular-nums">
                   <Flame size={12} strokeWidth={2.8} className="text-flame/70" />
@@ -76,11 +76,24 @@ export default function CartSheet({
           const showKcal = Number.isFinite(kcal);
 
           return (
-            <div key={line.menuItem} className="flex items-center gap-3 rounded-2xl bg-ground p-3">
+            <div key={line.key} className="flex items-center gap-3 rounded-2xl bg-ground p-3">
               <DishTile src={line.image} className="size-14 shrink-0" iconSize={22} rounded="rounded-xl" />
 
               <div className="min-w-0 flex-1">
                 <p className="truncate font-bold">{line.name}</p>
+
+                {/* Size ke baghair customer ko pata nahi chalta usne kya mangwaya */}
+                {line.variantLabel && (
+                  <p className="text-xs font-bold text-flame">{line.variantLabel}</p>
+                )}
+
+                {/* Customer ko dikhna chahiye usne kya jora */}
+                {line.addons?.length > 0 && (
+                  <p className="text-xs text-ink-faint">
+                    {line.addons.map((a) => a.label).join(' · ')}
+                  </p>
+                )}
+
                 <p className="text-sm font-semibold text-ink-dim tabular-nums">
                   Rs {line.price * line.quantity}
                   {showKcal && (
@@ -92,7 +105,7 @@ export default function CartSheet({
               <QuantityStepper
                 size="sm"
                 value={line.quantity}
-                onChange={(q) => setQuantity(line.menuItem, q)}
+                onChange={(q) => setQuantity(line.key, q)}
               />
             </div>
           );

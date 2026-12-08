@@ -3,6 +3,7 @@ import { Check, ReceiptText, Flame, HandPlatter, PartyPopper, MessageCircle } fr
 import API from '../../api/axios';
 import Button from '../ui/Button';
 import { receiptWhatsAppUrl } from '../../utils/receipt';
+import { labelFor } from '../../utils/menu';
 
 const STEPS = [
   { key: 'pending', label: 'Order placed', note: 'The kitchen has your order', icon: ReceiptText },
@@ -111,11 +112,16 @@ export default function OrderTracker({ orderId, onBack, onFinished, restaurantNa
               <p className="mb-2.5 text-sm font-bold">What's coming</p>
               <ul className="flex flex-col gap-1.5 text-sm text-ink-dim">
                 {order.items.map((item, i) => (
-                  <li key={i} className="flex justify-between">
+                  <li key={i} className="flex justify-between gap-3">
                     <span>
-                      {item.quantity} × {item.name}
+                      {item.quantity} × {labelFor(item.name, item.variantLabel)}
+                      {item.addons?.length > 0 && (
+                        <span className="block text-xs text-ink-faint">
+                          {item.addons.map((a) => a.label).join(' · ')}
+                        </span>
+                      )}
                     </span>
-                    <span className="tabular-nums">Rs {item.price * item.quantity}</span>
+                    <span className="shrink-0 tabular-nums">Rs {item.price * item.quantity}</span>
                   </li>
                 ))}
               </ul>

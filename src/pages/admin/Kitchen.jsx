@@ -174,12 +174,36 @@ export default function Kitchen() {
                     <p className="mb-3 text-sm font-bold text-ink-dim">{heat.label}</p>
                     <ul className="flex flex-col gap-2.5">
                       {order.items.map((item, i) => (
-                        <li key={i} className="flex items-baseline gap-3">
+                        <li key={i} className="flex items-start gap-3">
                           <span className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-ground font-display text-base font-extrabold tabular-nums">
                             {item.quantity}
                           </span>
-                          <span className="font-display text-xl font-extrabold leading-tight">
-                            {item.name}
+                          <span className="min-w-0">
+                            <span className="block font-display text-xl font-extrabold leading-tight">
+                              {item.name}
+                            </span>
+                            {/* Size cook ke liye lazmi hai — iske baghair pata
+                                nahi chalta Regular banani hai ya Large */}
+                            {item.variantLabel && (
+                              <span className="mt-1 inline-block rounded-lg bg-raised-2 px-2.5 py-0.5 text-sm font-extrabold text-flame">
+                                {item.variantLabel}
+                              </span>
+                            )}
+
+                            {/* Add-ons cook ke liye utne hi lazmi hain — yeh
+                                na dikhein to ghalat khana table pe jata hai */}
+                            {item.addons?.length > 0 && (
+                              <ul className="mt-1.5 flex flex-col gap-0.5">
+                                {item.addons.map((a, k) => (
+                                  <li
+                                    key={k}
+                                    className="font-display text-base font-extrabold text-leaf"
+                                  >
+                                    + {a.label}
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
                           </span>
                         </li>
                       ))}

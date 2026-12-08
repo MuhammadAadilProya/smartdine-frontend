@@ -163,6 +163,11 @@ input[type='search']::-webkit-search-results-decoration {
   100% { opacity: 1; transform: none; }
 }
 
+@keyframes slide-in {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(0); }
+}
+
 @keyframes shimmer { 100% { transform: translateX(100%); } }
 
 @keyframes bump {
@@ -175,6 +180,7 @@ input[type='search']::-webkit-search-results-decoration {
 .animate-sheet-up { animation: sheet-up 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }
 .animate-pop-in   { animation: pop-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
 .animate-toast-in { animation: toast-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-slide-in { animation: slide-in 0.26s cubic-bezier(0.4, 0, 0.2, 1) both; }
 .animate-bump     { animation: bump 0.32s ease; }
 .animate-wiggle   { animation: bump 0.32s ease; }
 

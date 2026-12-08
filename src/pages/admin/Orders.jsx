@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ReceiptText } from 'lucide-react';
 import API from '../../api/axios';
+import { labelFor } from '../../utils/menu';
 
 const STATUSES = ['pending', 'preparing', 'served', 'completed'];
 
@@ -150,11 +151,18 @@ export default function Orders() {
 
                       <div className="mb-5 flex flex-col gap-1 text-sm">
                         {order.items.map((item, i) => (
-                          <div key={i} className="flex justify-between text-ink-dim">
+                          <div key={i} className="flex justify-between gap-3 text-ink-dim">
                             <span>
-                              {item.quantity} × {item.name}
+                              {item.quantity} × {labelFor(item.name, item.variantLabel)}
+                              {item.addons?.length > 0 && (
+                                <span className="block text-xs text-ink-faint">
+                                  {item.addons.map((a) => a.label).join(' · ')}
+                                </span>
+                              )}
                             </span>
-                            <span className="tabular-nums">Rs {item.price * item.quantity}</span>
+                            <span className="shrink-0 tabular-nums">
+                              Rs {item.price * item.quantity}
+                            </span>
                           </div>
                         ))}
                       </div>

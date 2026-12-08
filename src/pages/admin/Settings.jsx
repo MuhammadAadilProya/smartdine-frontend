@@ -10,6 +10,8 @@ const BLANK = {
   address: '',
   phone: '',
   whatsappNumber: '',
+  hoursDays: '',
+  hoursTime: '',
   totalTables: 10,
   isOpen: true,
 };
@@ -37,6 +39,8 @@ export default function Settings() {
             address: data.address ?? '',
             phone: data.phone ?? '',
             whatsappNumber: data.whatsappNumber ?? '',
+            hoursDays: data.hoursDays ?? '',
+            hoursTime: data.hoursTime ?? '',
             totalTables: data.totalTables ?? 10,
             isOpen: data.isOpen ?? true,
           });
@@ -92,7 +96,14 @@ export default function Settings() {
       await API.put('/restaurant', { ...form, totalTables: Number(form.totalTables) });
       setSaved(true);
     } catch (err) {
-      setError(err.response?.data?.message || 'Could not save your settings.');
+      // express-validator { errors: [...] } bhejta hai, { message } nahi —
+      // dono soorat sambhal lo warna asal wajah chhup jati hai
+      const data = err.response?.data;
+      setError(
+        data?.message ||
+          data?.errors?.[0]?.msg ||
+          `Could not save your settings (status ${err.response?.status ?? 'no response'}).`
+      );
     } finally {
       setSaving(false);
     }
@@ -259,6 +270,32 @@ export default function Settings() {
 
         <div className="grid gap-4 border-t border-line pt-5 sm:grid-cols-2">
           <div>
+            <label htmlFor="hoursDays" className="mb-1.5 block text-sm font-bold">
+              Days open
+            </label>
+            <input
+              id="hoursDays"
+              type="text"
+              value={form.hoursDays}
+              onChange={(e) => set('hoursDays', e.target.value)}
+              placeholder="Mon–Sun"
+              className={field}
+            />
+          </div>
+          <div>
+            <label htmlFor="hoursTime" className="mb-1.5 block text-sm font-bold">
+              Hours
+            </label>
+            <input
+              id="hoursTime"
+              type="text"
+              value={form.hoursTime}
+              onChange={(e) => set('hoursTime', e.target.value)}
+              placeholder="12 PM – 11 PM"
+              className={field}
+            />
+          </div>
+          <div>
             <label htmlFor="address" className="mb-1.5 block text-sm font-bold">
               Address
             </label>
@@ -285,6 +322,11 @@ export default function Settings() {
             />
           </div>
         </div>
+
+        <p className="text-[13px] text-ink-dim">
+          These four show in the footer of your menu. Leave any of them empty and that column is
+          left out.
+        </p>
 
         <div className="flex items-center gap-4 pt-1">
           <Button size="lg" onClick={save} disabled={saving || uploading}>

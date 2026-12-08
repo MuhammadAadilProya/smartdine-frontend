@@ -1,3 +1,5 @@
+import { labelFor } from './menu';
+
 /**
  * Customer ki apni receipt, WhatsApp ke liye.
  *
@@ -9,7 +11,10 @@
 export function buildReceiptText(order, restaurantName = 'SmartDine') {
   if (!order) return '';
 
-  const rows = order.items.map((i) => `${i.quantity}× ${i.name} — Rs ${i.price * i.quantity}`);
+  const rows = order.items.flatMap((i) => [
+    `${i.quantity}× ${labelFor(i.name, i.variantLabel)} — Rs ${i.price * i.quantity}`,
+    ...(i.addons ?? []).map((a) => `   + ${a.label}`),
+  ]);
 
   const time = new Date(order.createdAt ?? Date.now()).toLocaleString('en-PK', {
     timeZone: 'Asia/Karachi',

@@ -3,7 +3,7 @@ import Button from './Button';
 /** Menu card skeletons — asli cards ke shape mein, taake load pe kuch kood na jaye */
 export function MenuSkeleton({ count = 8 }) {
   return (
-    <div className="grid grid-cols-2 gap-3.5 md:grid-cols-3">
+    <div className="grid grid-cols-2 gap-3.5 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
       {Array.from({ length: count }).map((_, i) => (
         <div key={i} className="pop-flat overflow-hidden rounded-3xl bg-raised">
           <div className="skeleton aspect-square w-full" />
