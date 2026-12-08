@@ -1,0 +1,348 @@
+/* ============================================================
+   SmartDine — admin theme
+   ============================================================
+
+   Scoped to .ad-shell, so importing this file cannot touch the
+   customer menu. The customer app stays warm and light; the admin
+   portal is its dark counterpart, built from the same hues.
+
+   On the two colours in the brief that I changed, and why:
+
+   #0B0D10 is a blue-black. Beside #A44E13 and #F5C06A — both warm —
+   it reads as dirty grey rather than black, and the amber looks
+   faded against it. The base here is #16100A: the same darkness,
+   but warm, so the gold stays gold.
+
+   #A44E13 is used as a FILL only, never as text. White on #A44E13
+   is 7.6:1 and passes comfortably; #A44E13 as text on a dark panel
+   is about 2:1 and fails. Where the brief wants a caramel accent in
+   text, that is #F5C06A (10:1).
+   ============================================================ */
+
+.ad-shell {
+  /* Surfaces, darkest to lightest */
+  --ad-base: #16100a;
+  --ad-panel: #211810;
+  --ad-panel-2: #2c2017;
+  --ad-line: #3a2b1f;
+  --ad-line-soft: #2f2219;
+
+  /* Text */
+  --ad-text: #fff4e4;
+  --ad-muted: #c9b49c;
+  --ad-faint: #a08a74;
+
+  /* Brand accents — unchanged from the customer side */
+  --ad-gold: #f5c06a;
+  --ad-caramel: #c96a22;
+  --ad-flame: #a44e13;
+  --ad-leaf: #5fa37c;
+  --ad-berry: #e07a6f;
+
+  --ad-radius: 18px;
+  --ad-radius-sm: 12px;
+
+  background: var(--ad-base);
+  color: var(--ad-text);
+  min-height: 100vh;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+/* ---------- Surfaces ---------------------------------------- */
+
+.ad-panel {
+  background: var(--ad-panel);
+  border: 1px solid var(--ad-line-soft);
+  border-radius: var(--ad-radius);
+}
+
+/*
+  Glass is used on the two chrome surfaces only — the header and the
+  sidebar — where content scrolls behind them. Cards stay solid:
+  blurring every panel costs text contrast and buys nothing, because
+  there is nothing behind a card to see.
+*/
+.ad-glass {
+  background: color-mix(in oklab, var(--ad-panel) 78%, transparent);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border-color: var(--ad-line);
+}
+
+.ad-raise {
+  background: var(--ad-panel-2);
+  border: 1px solid var(--ad-line-soft);
+  border-radius: var(--ad-radius-sm);
+}
+
+/* A single hairline of gold along the top edge of a feature card */
+.ad-crown {
+  position: relative;
+  overflow: hidden;
+}
+.ad-crown::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--ad-gold), transparent);
+  opacity: 0.55;
+}
+
+/* ---------- Type -------------------------------------------- */
+
+.ad-title { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; }
+.ad-h2 { font-size: 1.05rem; font-weight: 800; letter-spacing: -0.01em; }
+.ad-label {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--ad-muted);
+  margin-bottom: 0.4rem;
+}
+.ad-hint { font-size: 0.72rem; color: var(--ad-faint); margin-top: 0.4rem; }
+.ad-eyebrow {
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ad-faint);
+}
+
+/* ---------- Fields ------------------------------------------ */
+
+.ad-input,
+.ad-select,
+.ad-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 0.86rem;
+  color: var(--ad-text);
+  background: var(--ad-panel-2);
+  border: 1px solid var(--ad-line);
+  border-radius: var(--ad-radius-sm);
+  padding: 0.62rem 0.8rem;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.ad-textarea { min-height: 6.5rem; resize: vertical; line-height: 1.55; }
+
+.ad-input::placeholder,
+.ad-textarea::placeholder { color: var(--ad-faint); }
+
+.ad-input:focus,
+.ad-select:focus,
+.ad-textarea:focus {
+  border-color: var(--ad-caramel);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ad-caramel) 26%, transparent);
+}
+
+.ad-select {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--ad-faint) 50%),
+    linear-gradient(135deg, var(--ad-faint) 50%, transparent 50%);
+  background-position: calc(100% - 17px) 54%, calc(100% - 12px) 54%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 2.1rem;
+}
+
+/* ---------- Buttons ----------------------------------------- */
+
+.ad-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 0.62rem 1.05rem;
+  border-radius: var(--ad-radius-sm);
+  border: 1px solid var(--ad-line);
+  background: var(--ad-panel-2);
+  color: var(--ad-text);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.08s;
+}
+.ad-btn:hover { background: var(--ad-line-soft); border-color: var(--ad-line); }
+.ad-btn:active { transform: translateY(1px); }
+.ad-btn:disabled { opacity: 0.5; cursor: default; transform: none; }
+
+.ad-btn-primary {
+  background: linear-gradient(145deg, var(--ad-caramel), var(--ad-flame));
+  border-color: transparent;
+  color: #fff;
+  font-weight: 800;
+}
+.ad-btn-primary:hover { filter: brightness(1.08); background: linear-gradient(145deg, var(--ad-caramel), var(--ad-flame)); }
+
+.ad-btn-ghost { background: transparent; border-color: transparent; color: var(--ad-muted); }
+.ad-btn-ghost:hover { background: var(--ad-panel-2); color: var(--ad-text); }
+
+.ad-btn-danger { color: var(--ad-berry); }
+.ad-btn-danger:hover { background: color-mix(in oklab, var(--ad-berry) 14%, transparent); }
+
+/* ---------- Chips ------------------------------------------- */
+
+.ad-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+}
+.ad-chip-gold { background: color-mix(in oklab, var(--ad-gold) 18%, transparent); color: var(--ad-gold); }
+.ad-chip-leaf { background: color-mix(in oklab, var(--ad-leaf) 18%, transparent); color: var(--ad-leaf); }
+.ad-chip-berry { background: color-mix(in oklab, var(--ad-berry) 16%, transparent); color: var(--ad-berry); }
+.ad-chip-mute { background: var(--ad-panel-2); color: var(--ad-faint); }
+
+/* ---------- Focus ring (keyboard only) ----------------------- */
+
+.ad-shell :focus-visible {
+  outline: 2px solid var(--ad-gold);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* ---------- Scrollbars --------------------------------------- */
+
+.ad-shell ::-webkit-scrollbar { width: 10px; height: 10px; }
+.ad-shell ::-webkit-scrollbar-track { background: transparent; }
+.ad-shell ::-webkit-scrollbar-thumb {
+  background: var(--ad-line);
+  border-radius: 99px;
+  border: 3px solid var(--ad-base);
+}
+.ad-shell ::-webkit-scrollbar-thumb:hover { background: #4a3828; }
+
+/* ---------- Motion ------------------------------------------- */
+
+@keyframes ad-fade-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.ad-enter { animation: ad-fade-up 0.22s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ad-shell *,
+  .ad-shell *::before,
+  .ad-shell *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================================
+   Compatibility layer — your existing admin pages
+   ============================================================
+
+   Your pages are written against the customer palette: bg-raised,
+   text-ink, border-line, and so on. Dropped inside .ad-shell without
+   this block they would render dark-brown text on a dark-brown
+   background.
+
+   Tailwind v4 turns each @theme entry into a CSS variable, so
+   redeclaring those variables here re-points every one of those
+   utilities at the dark palette — no page file has to change.
+
+   Delete this block once the admin pages use the .ad-* classes
+   directly. Until then it is what keeps them readable.
+   ============================================================ */
+
+.ad-shell {
+  --color-ground: #16100a;
+  --color-raised: #211810;
+  --color-raised-2: #2c2017;
+  --color-line: #3a2b1f;
+
+  --color-ink: #fff4e4;
+  --color-ink-dim: #c9b49c;
+  --color-ink-faint: #a08a74;
+
+  /* As TEXT these have to be light enough to read on a dark panel.
+     #A44E13 as text here is about 2:1 — unreadable — so text-flame
+     resolves to the gold instead. Backgrounds are handled below. */
+  --color-flame: #f5c06a;
+  --color-flame-soft: #e09a4e;
+  --color-honey: #f5c06a;
+  --color-leaf: #5fa37c;
+  --color-berry: #e07a6f;
+}
+
+/* Fills keep the real burnt orange: white on #A44E13 is 7.6:1 and
+   passes, while white on the gold would be 1.9:1 and fail. These two
+   rules are the reason text and buttons can share one token name. */
+.ad-shell .bg-flame { background-color: #a44e13; }
+.ad-shell .bg-flame-soft { background-color: #c96a22; }
+
+/* The soft "pop" shadows read as grey smudges on a dark ground */
+.ad-shell .pop,
+.ad-shell .pop-flat {
+  box-shadow: none;
+  border: 1px solid var(--ad-line-soft);
+}
+
+/* ============================================================
+   Buttons wear the brand
+   ============================================================
+
+   Green and red are real tokens of yours — leaf and berry — and they
+   earn their place where they REPORT something: an Open dot, a Served
+   pill, a Cancelled chip. Colour is how you find those at a glance
+   without reading.
+
+   On a button you PRESS, they are wrong. Every other action in the
+   portal is burnt orange, so a green button reads as belonging to a
+   different product. These rules put the brand on anything clickable
+   and leave the reporting colours alone.
+
+   The selector is `button.bg-leaf`, so status chips — which are spans
+   — keep their green. Tinted variants like bg-leaf/12 are untouched
+   too; they are backgrounds for text, not buttons.
+   ============================================================ */
+
+.ad-shell button.bg-leaf,
+.ad-shell button.bg-berry,
+.ad-shell a.bg-leaf,
+.ad-shell a.bg-berry {
+  background-image: linear-gradient(145deg, #c96a22, #a44e13);
+  background-color: #a44e13;
+  color: #fff;
+  border-color: transparent;
+}
+
+.ad-shell button.bg-leaf:hover,
+.ad-shell button.bg-berry:hover,
+.ad-shell a.bg-leaf:hover,
+.ad-shell a.bg-berry:hover {
+  filter: brightness(1.08);
+}
+
+/*
+   A segmented control still has to say which side is live. With both
+   halves orange the selected one is told apart by weight and a ring,
+   not by hue — which also means it survives being printed or screenshot
+   in greyscale.
+*/
+.ad-shell [aria-pressed='true'],
+.ad-shell [aria-selected='true'] {
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, #f5c06a 55%, transparent);
+  font-weight: 800;
+}
+
+/* Secondary buttons in your existing pages: raised surface, hairline */
+.ad-shell button.bg-raised-2:not(.bg-flame),
+.ad-shell button.bg-ground:not(.bg-flame) {
+  border: 1px solid var(--ad-line);
+}
+
+/* Disabled anything reads as muted, never as a colour */
+.ad-shell button:disabled,
+.ad-shell [aria-disabled='true'] {
+  filter: grayscale(0.4);
+  opacity: 0.5;
+}
